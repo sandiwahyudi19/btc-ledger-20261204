@@ -12,7 +12,9 @@ stdin and answers each with one decision line: `buy` / `sell` / `hold`.
 
 - **Entry:** fast EMA (12 closes) above slow EMA (24 closes), close above the
   slow EMA, and a new 24-candle high (Donchian breakout) — buys genuine
-  uptrends, stays out of chop. No entries in the last 24 steps.
+  uptrends, stays out of chop. The breakout candle must also close above its
+  own open, so a new high made only on a weak intraday wick is not bought.
+  No entries in the last 24 steps.
 - **Size:** 50% of total holdings per entry, capped by free BTC.
 - **Exit:** 6% trailing stop below the peak close since entry, plus a 4%
   portfolio drawdown breaker that sells everything. No exit on EMA crosses

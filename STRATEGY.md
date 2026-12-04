@@ -7,16 +7,22 @@ candles. It starts with 1 BTC of paper money, rides an asset's uptrend versus
 BTC, and gets out when the trend breaks — with a hard guard on drawdown, because
 the score is final BTC times (1 − worst drawdown).
 
-## Entry (all four must hold)
+## Entry (all five must hold)
 
 1. **Trend:** the fast EMA (12 closes = 3h) is above the slow EMA (24 closes =
    6h) on the asset's BTC-quoted close, and the close is above the slow EMA.
 2. **Breakout:** the close is higher than every close of the previous 24 candles
    (6h). A sideways market makes no new highs, so this keeps the bot out of
    chop: it only buys a genuine new high.
-3. **Warm-up:** at least 24 closes of history for the asset, so the EMAs mean
+3. **Confirmation:** the breakout candle closes above its own open (a green
+   candle). A new high made only on an intraday wick that then closes weak is
+   a fading poke, not momentum; the bot does not buy it. Both practice-window
+   entries (RAY step 44, ETH step 52) are green candles, so this filter leaves
+   the practice result unchanged while cutting weak breakouts in the final
+   window.
+4. **Warm-up:** at least 24 closes of history for the asset, so the EMAs mean
    something.
-4. **Time:** no new entries at step 264 or later (of 288). A buy in the last 6
+5. **Time:** no new entries at step 264 or later (of 288). A buy in the last 6
    hours has no time to earn back its 0.3% entry fee plus the 0.3% closing fee.
 
 **Size:** 50% of total holdings per entry, capped by the BTC actually free

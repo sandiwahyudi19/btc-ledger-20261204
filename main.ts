@@ -11,6 +11,9 @@
 //     24 steps (6h): a late buy has no time to earn back its 0.3% fee.
 //   - Size: 50% of total holdings per entry, capped by the BTC actually free (other
 //     buys still waiting to fill reserve their spend first); skip when under 20%.
+//   - The breakout candle must close above its own open (a green candle): a new
+//     high made only on an intraday wick that then closes weak is a fading poke,
+//     not momentum, so the bot does not buy it.
 //   - Exit: a trailing stop 6% below the highest close since entry, or a portfolio
 //     drawdown breaker that sells everything when modelled equity falls 4% below its
 //     peak. No exit on an EMA cross: crosses whipsaw and each round trip costs 0.6%.
@@ -165,6 +168,7 @@ function decide(line: string): object {
     if (hist[i] > hi) hi = hist[i];
   }
   if (k <= hi) return HOLD;
+  if (k <= o) return HOLD; // breakout candle must close above its open
   if (breaker) return HOLD;
 
   // Size the buy: BUY_PCT of total holdings, capped by the BTC actually free
